@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Marcel Fabricio Figueroa Maldonado — Resumen Ejecutivo para Gerencia General</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type Scale (Narrative with executive density tuning) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter #1 Treatment) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+
+    .title-band-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .eyebrow-navy {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md) 0;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
+    }
+
+    .title-band .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+      line-height: 1.55;
+      color: color-mix(in srgb, var(--on-primary) 86%, var(--primary));
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .title-meta-panel {
+      background: color-mix(in srgb, var(--on-primary) 6%, var(--primary));
+      border-top: 2px solid var(--outline);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .title-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--on-primary) 12%, transparent);
+      padding-bottom: var(--space-xs);
+    }
+
+    .title-meta-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-k {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      flex-shrink: 0;
+    }
+
+    .meta-v {
+      color: var(--on-primary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .title-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-on-navy {
+      background: color-mix(in srgb, var(--outline) 24%, var(--primary));
+      color: var(--on-primary);
+      border: 1px solid color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+    }
+
+    .btn-on-navy:hover {
+      background: color-mix(in srgb, var(--outline) 42%, var(--primary));
+    }
+
+    .btn-on-navy-ghost {
+      background: transparent;
+      color: var(--on-primary);
+      border: 1px solid color-mix(in srgb, var(--on-primary) 35%, transparent);
+    }
+
+    .btn-on-navy-ghost:hover {
+      background: color-mix(in srgb, var(--on-primary) 12%, transparent);
+    }
+
+    .copy-feedback {
+      font-size: 0.8125rem;
+      color: color-mix(in srgb, var(--outline) 85%, var(--on-primary));
+      min-height: 1.25rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* Index Navigation Bar */
+    .dossier-nav {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: 0 var(--space-lg);
+    }
+
+    .dossier-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+    }
+
+    .nav-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* KPI Figure Row (Charter #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .figure-delta {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.4;
+    }
+
+    /* Section Structure (Charter #5) */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-summary {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Section 1: Value Proposition & GM Challenge Lens */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .pillars-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .pillar-card {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .pillar-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Interactive GM Lens */
+    .gm-lens-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .gm-lens-header h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .gm-lens-header p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .lens-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .lens-btn {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .lens-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .lens-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .lens-output {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .lens-metric-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+
+    .lens-output h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lens-output p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .lens-proof-list {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section 2: Competency Matrix */
+    .competency-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .matrix-table-wrap {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+
+    .exec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .exec-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    .exec-table thead th.num,
+    .exec-table tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .exec-table tbody tr {
+      border-bottom: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .exec-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .exec-table tbody tr.selected-row {
+      background: var(--primary-container);
+    }
+
+    .exec-table tbody td {
+      padding: var(--space-md);
+      vertical-align: top;
+    }
+
+    .comp-name {
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+    }
+
+    .comp-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    .comp-detail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .comp-detail-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .comp-detail-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+
+    .comp-detail-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .comp-detail-bullets {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    .chart-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .chart-header h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .chart-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+    }
+
+    .chart-box-tall {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+    }
+
+    /* Section 3: Quantitative Chart & Chronological Timeline */
+    .toggle-group {
+      display: inline-flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .timeline-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin-left: var(--space-xs);
+    }
+
+    .role-card {
+      position: relative;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .role-card::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 6px);
+      top: var(--space-lg);
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+
+    .role-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .role-period {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .role-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .role-company {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .role-sector {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .role-reporting {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      text-align: right;
+    }
+
+    .role-reporting strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .role-metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .role-kpi-chip {
+      background: var(--surface-container);
+      border-left: 2px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .role-kpi-chip.positive {
+      border-left-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .role-achievements h4,
+    .role-resp h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .role-achievements ul,
+    .role-resp ul {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .role-achievements li {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .role-resp {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-xs);
+    }
+
+    .role-resp[hidden] {
+      display: none;
+    }
+
+    .role-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brands-line {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .brands-line strong {
+      color: var(--on-surface);
+    }
+
+    .expand-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .expand-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Brand Portfolio Strip */
+    .portfolio-band {
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .portfolio-cat {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .portfolio-cat h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+
+    .portfolio-cat p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section 4: Postgraduate Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .edu-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .edu-type {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .edu-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .edu-program {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    .edu-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* References & Closing */
+    .refs-wrap {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .title-band-inner,
+      .asymmetric-split,
+      .competency-layout,
+      .role-top {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .role-reporting {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .lens-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-list {
+        padding-left: var(--space-md);
+      }
+      .role-card::before {
+        left: calc(-1 * var(--space-md) - 6px);
+      }
+      .title-meta-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .meta-v {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      .dossier-nav, .title-actions, .toggle-group, .lens-tabs, .expand-btn {
+        display: none !important;
+      }
+      .role-resp[hidden] {
+        display: block !important;
+      }
+      body {
+        background: var(--surface-container-low);
+      }
+      .title-band {
+        padding: var(--space-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="eyebrow-navy">Dossier Ejecutivo · Lectura Directa para Gerencia General</p>
+        <h1>Marcel Fabricio Figueroa Maldonado</h1>
+        <p class="lede">
+          Ejecutivo senior con más de 20 años de trayectoria en dirección comercial, marketing estratégico, gestión de categorías y Trade Marketing, especializado en consumo masivo, licores premium, desarrollo de portafolios multimillonarios y análisis financiero en mercados bursátiles.
+        </p>
+        <div class="title-actions">
+          <button type="button" class="btn btn-on-navy" onclick="copyExecutiveContact()">
+            <i data-lucide="copy" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Copiar contacto ejecutivo</span>
+          </button>
+          <button type="button" class="btn btn-on-navy-ghost" onclick="printDossier()">
+            <i data-lucide="printer" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Imprimir / Guardar PDF</span>
+          </button>
+        </div>
+        <div id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></div>
+      </div>
+
+      <aside class="title-meta-panel" aria-label="Ficha de contacto y formación clave">
+        <div class="title-meta-row">
+          <span class="meta-k">Ubicación</span>
+          <span class="meta-v">Quito, Ecuador</span>
+        </div>
+        <div class="title-meta-row">
+          <span class="meta-k">Teléfono</span>
+          <span class="meta-v">0997587166</span>
+        </div>
+        <div class="title-meta-row">
+          <span class="meta-k">Correo</span>
+          <span class="meta-v">marcelfigueroa@hotmail.com</span>
+        </div>
+        <div class="title-meta-row">
+          <span class="meta-k">Posgrado</span>
+          <span class="meta-v">Harvard · Tec de Monterrey · Columbia</span>
+        </div>
+        <div class="title-meta-row">
+          <span class="meta-k">Reporte</span>
+          <span class="meta-v">Directo a Gerencia General y Regional</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="dossier-nav" aria-label="Navegación del dossier ejecutivo">
+    <div class="dossier-nav-inner">
+      <div class="nav-links">
+        <a href="#propuesta-valor" class="nav-link active">01 · Propuesta de Valor</a>
+        <a href="#competencias" class="nav-link">02 · Matriz de Competencias</a>
+        <a href="#trayectoria" class="nav-link">03 · Trayectoria y Logros</a>
+        <a href="#formacion" class="nav-link">04 · Formación de Posgrado</a>
+        <a href="#referencias" class="nav-link">05 · Referencias</a>
+      </div>
+      <span class="nav-badge">Perfil Gerencial · Consumo Masivo &amp; Estrategia</span>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Headline KPIs -->
+    <section aria-label="Indicadores clave de impacto ejecutivo">
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <div class="figure-label">Presupuesto Anual Máximo</div>
+          <div class="figure-value">$2.30M USD</div>
+          <div class="figure-delta">BTL · ATL · Digital · Precios</div>
+          <div class="figure-note">Gestión directa en Proalco ($2.3M), Pernod Ricard ($2.0M) y Superliquors ($1.0M).</div>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">Aceleración en Pernod Ricard</div>
+          <div class="figure-value">+141.8%</div>
+          <div class="figure-delta positive">21,300 → 51,500 cajas (1 año)</div>
+          <div class="figure-note">Marcas de enfoque en 2007–2008 con incremento simultáneo de rentabilidad.</div>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">Reposicionamiento Grant’s</div>
+          <div class="figure-value">2.0× Ventas</div>
+          <div class="figure-delta positive">18,000 → 36,000 cajas · Top #3</div>
+          <div class="figure-note">Relanzamiento en Ecuador tras 7 años de ausencia; #3 en Whisky Estándar Escocés en 1 año.</div>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">Liderazgo y Alcance</div>
+          <div class="figure-value">16 años</div>
+          <div class="figure-delta">Licores Premium · Hasta 10 reportes</div>
+          <div class="figure-note">Más de 20 años de carrera total incluyendo telecomunicaciones, logística B2B y NYSE.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Perfil Ejecutivo y Propuesta de Valor -->
+    <section id="propuesta-valor" class="section-block reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01 · Perfil Ejecutivo y Propuesta de Valor</p>
+          <h2>Liderazgo comercial orientado a rentabilidad, volumen y ejecución en punto de venta</h2>
+        </div>
+        <p class="section-summary">
+          Combinación de rigor financiero, gestión estratégica de portafolios globales y dominio táctico del canal On-Trade y Off-Trade, habituado a rendir cuentas directamente a Gerencia General.
+        </p>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="pillars-list">
+          <article class="pillar-card">
+            <h3>1. Dirección Estratégica de Portafolios, Precios y P&amp;L</h3>
+            <p>
+              Capacidad probada para diseñar presupuestos integrales de marca (precios, márgenes por canal, volumen y mezcla ATL/BTL/Digital) de hasta $2.3 millones de dólares, asegurando equilibrio entre crecimiento de cajas y rentabilidad operativa.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>2. Trade Marketing de Alto Impacto en On-Trade y Off-Trade</h3>
+            <p>
+              Dominio completo del punto de venta: optimización de lineales y planogramas, activaciones experienciales premiadas internacionalmente (Premier Awards con <em>Enbotellarte</em>), disponibilidad en canal moderno/tradicional y capacitación técnica de cuentas clave.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>3. Relanzamiento, Premiumización y Pensamiento Analítico Financiero</h3>
+            <p>
+              Historial documentado devolviendo relevancia a marcas ausentes (Grant’s), consolidando liderazgos nacionales (Ron San Miguel #1 de Ecuador) y aplicando hoy análisis fundamental, técnico y gestión de riesgos en la Bolsa de Valores de Nueva York (NYSE).
+            </p>
+          </article>
+        </div>
+
+        <aside class="gm-lens-panel" aria-label="Evaluador interactivo para Gerencia General">
+          <div class="gm-lens-header">
+            <h3>Evaluación por Prioridad de Gerencia General</h3>
+            <p>Seleccione el objetivo prioritario de su organización para consultar la evidencia directa en la trayectoria de Marcel Figueroa:</p>
+          </div>
+
+          <div class="lens-tabs" role="tablist" aria-label="Prioridades de Gerencia General">
+            <button type="button" class="lens-btn active" role="tab" aria-selected="true" onclick="selectGmLens('crecimiento', this)">
+              Escalar ventas y cuota
+            </button>
+            <button type="button" class="lens-btn" role="tab" aria-selected="false" onclick="selectGmLens('reposicionamiento', this)">
+              Reposicionar y premiar marca
+            </button>
+            <button type="button" class="lens-btn" role="tab" aria-selected="false" onclick="selectGmLens('presupuesto', this)">
+              Optimizar presupuesto y margen
+            </button>
+            <button type="button" class="lens-btn" role="tab" aria-selected="false" onclick="selectGmLens('equipos', this)">
+              Dirigir equipos y Trade
+            </button>
+          </div>
+
+          <div id="gm-lens-output" class="lens-output" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Matriz de Competencias Directivas -->
+    <section id="competencias" class="section-block reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 · Matriz de Competencias Directivas</p>
+          <h2>Cinco dominios directivos respaldados por años de ejecución comprobada</h2>
+        </div>
+        <p class="section-summary">
+          Haga clic en cualquier fila de la matriz para revisar las herramientas, responsabilidades y resultados verificables asociados a esa competencia.
+        </p>
+      </div>
+
+      <div class="competency-layout">
+        <div class="matrix-table-wrap">
+          <table class="exec-table" aria-label="Matriz de competencias directivas">
+            <thead>
+              <tr>
+                <th>Competencia Directiva</th>
+                <th>Nivel</th>
+                <th class="num">Experiencia Aplicada</th>
+              </tr>
+            </thead>
+            <tbody id="competency-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="comp-detail-stack">
+          <div id="competency-detail" class="comp-detail-card" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Años de Práctica Directa por Dominio</h3>
+                <p class="chart-caption">Cálculo basado estrictamente en los periodos laborales documentados (2003–2026).</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="competencyChart" aria-label="Gráfica de años de experiencia por competencia"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Trayectoria Profesional y Logros Cuantitativos -->
+    <section id="trayectoria" class="section-block reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">03 · Trayectoria Cronológica y Logros Cuantitativos</p>
+          <h2>De Category Manager a Jefe de Unidad de Negocios e Inversionista NYSE</h2>
+        </div>
+        <p class="section-summary">
+          Evolución continua asumiendo portafolios de mayor complejidad, equipos multidisciplinarios de ventas y Trade Marketing, y presupuestos superiores a los dos millones de dólares.
+        </p>
+      </div>
+
+      <!-- Quantitative Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 id="impact-chart-title">Impacto Cuantitativo: Crecimiento de Volumen en Cajas (Antes vs. Después)</h3>
+            <p id="impact-chart-subtitle" class="chart-caption">Comparativa de saltos anuales documentados en categorías de whisky y marcas de enfoque.</p>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Vista de métrica cuantitativa">
+            <button type="button" class="filter-btn active" id="btn-metric-volume" onclick="setImpactChartMode('volume')">
+              Crecimiento en Cajas
+            </button>
+            <button type="button" class="filter-btn" id="btn-metric-budget" onclick="setImpactChartMode('budget')">
+              Presupuesto Gestionado (USD)
+            </button>
+          </div>
+        </div>
+        <div class="chart-box-tall">
+          <canvas id="impactChart" aria-label="Gráfica de logros cuantitativos y presupuestos"></canvas>
+        </div>
+      </div>
+
+      <!-- Filterable Timeline -->
+      <div class="timeline-controls">
+        <div class="toggle-group" role="group" aria-label="Filtrar trayectoria por industria">
+          <button type="button" class="filter-btn active" onclick="filterTimeline('all', this)">Toda la trayectoria (9)</button>
+          <button type="button" class="filter-btn" onclick="filterTimeline('licores', this)">Licores &amp; Consumo Masivo (5)</button>
+          <button type="button" class="filter-btn" onclick="filterTimeline('b2b', this)">Telecom &amp; Cuentas B2B (3)</button>
+          <button type="button" class="filter-btn" onclick="filterTimeline('finanzas', this)">Mercados Financieros (1)</button>
+        </div>
+        <span id="timeline-count" class="timeline-count">Mostrando 9 de 9 posiciones</span>
+      </div>
+
+      <div id="timeline-list" class="timeline-list">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Iconic Brand Portfolio -->
+      <div class="portfolio-band">
+        <p class="section-kicker">Portafolio de Marcas y Mejores Prácticas Exportadas</p>
+        <p style="margin: 0; color: var(--on-surface-variant); max-width: 70ch;">
+          Experiencia directa gestionando marcas líderes globales y nacionales, además de crear iniciativas de Trade y Relaciones Públicas proyectadas desde Ecuador hacia la región.
+        </p>
+        <div class="portfolio-grid">
+          <div class="portfolio-cat">
+            <h4>Whisky Escocés</h4>
+            <p>Chivas Regal, Ballantine’s, Something Special, Grant’s Triple Wood, Glenfiddich, Dewar’s.</p>
+          </div>
+          <div class="portfolio-cat">
+            <h4>Ron, Vodka, Gin &amp; Tequila</h4>
+            <p>Ron San Miguel (#1 Ecuador), Bacardí, Havana Club, Absolut Vodka, Gin Bombay, Hendrick’s, Tequila Patrón.</p>
+          </div>
+          <div class="portfolio-cat">
+            <h4>Vinos y Aperitivos</h4>
+            <p>Martini, Caballo Loco (Viña Valdivieso — Gran Oro en Gala del Vino 2013) y portafolios de vinos importados.</p>
+          </div>
+          <div class="portfolio-cat">
+            <h4>Best Practices Regionales</h4>
+            <p>Enbotellarte (Premio Premier Awards RP), BMusic, Bexpedition, Chivas Home Parties y Barstyings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Formación Académica de Posgrado -->
+    <section id="formacion" class="section-block reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">04 · Formación Académica de Posgrado y Especialización</p>
+          <h2>Credenciales internacionales en gerencia, Trade Marketing y analítica digital</h2>
+        </div>
+        <p class="section-summary">
+          Base comercial cuantitativa complementada con formación ejecutiva presencial en Estados Unidos y América Latina.
+        </p>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card">
+          <div>
+            <span class="edu-type">Certificado Ejecutivo Online</span>
+            <h3>Columbia University</h3>
+            <p class="edu-program">Digital Marketing, Customer Engagement, Social Media, Planning &amp; Analytics</p>
+          </div>
+          <div class="edu-meta">
+            <span>Estados Unidos</span>
+            <span>Sept 2017 – Dic 2017</span>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div>
+            <span class="edu-type">Diplomado Presencial</span>
+            <h3>Tecnológico de Monterrey</h3>
+            <p class="edu-program">Programa en Gestión Estratégica del Trade Marketing</p>
+          </div>
+          <div class="edu-meta">
+            <span>Ecuador</span>
+            <span>Sept 2010 – Abr 2011</span>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div>
+            <span class="edu-type">Posgrado Presencial</span>
+            <h3>Harvard University</h3>
+            <p class="edu-program">Certificado de Estudios Especiales en Administración y Gerencia</p>
+          </div>
+          <div class="edu-meta">
+            <span>Estados Unidos</span>
+            <span>Sept 1997 – Dic 1998</span>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div>
+            <span class="edu-type">Instrucción Superior</span>
+            <h3>Universidad San Francisco de Quito</h3>
+            <p class="edu-program">Ingeniero Comercial</p>
+          </div>
+          <div class="edu-meta">
+            <span>Quito, Ecuador</span>
+            <span>Sept 1992 – Jul 1996</span>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div>
+            <span class="edu-type">Instrucción Secundaria</span>
+            <h3>Colegio Manuel González</h3>
+            <p class="edu-program">Bachiller en Ciencias Fisicomatemáticas</p>
+          </div>
+          <div class="edu-meta">
+            <span>Machala, Ecuador</span>
+            <span>1989</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Referencias Ejecutivas -->
+    <section id="referencias" class="section-block reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">05 · Referencias Directivas Verificables</p>
+          <h2>Respaldo de Gerentes Generales y Directores Comerciales</h2>
+        </div>
+        <p class="section-summary">
+          Contactos directos de ejecutivos que supervisaron o colaboraron estrechamente con la gestión de Marcel Figueroa.
+        </p>
+      </div>
+
+      <div class="refs-wrap">
+        <table class="exec-table" aria-label="Referencias profesionales ejecutivas">
+          <thead>
+            <tr>
+              <th>Ejecutivo</th>
+              <th>Cargo</th>
+              <th>Organización</th>
+              <th class="num">Teléfono de Contacto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Francisco Vizcaíno</strong></td>
+              <td>Gerente de Ventas</td>
+              <td>Pernod Ricard Chile</td>
+              <td class="num">+56 9 4298 2591</td>
+            </tr>
+            <tr>
+              <td><strong>Juan Gabriel Montes</strong></td>
+              <td>Gerente Comercial</td>
+              <td>Ilepsa</td>
+              <td class="num">0994990756</td>
+            </tr>
+            <tr>
+              <td><strong>Claudia Segovia</strong></td>
+              <td>Gerente de Vinos</td>
+              <td>Cordovez S.A.</td>
+              <td class="num">0997543790</td>
+            </tr>
+            <tr>
+              <td><strong>Luis Miguel Borja</strong></td>
+              <td>Gerente Comercial</td>
+              <td>Cronocampus (ex Gerente Cetilicores)</td>
+              <td class="num">0991537000</td>
+            </tr>
+            <tr>
+              <td><strong>Agustín Febres Cordero</strong></td>
+              <td>Gerente</td>
+              <td>Lado B / Paradis</td>
+              <td class="num">0987294234</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="source-footer">
+        <span>Fuente: Currículum Vitae de Marcel Fabricio Figueroa Maldonado (Quito, Ecuador · Fecha de nacimiento: 8 de abril de 1971).</span>
+        <span>Objetivo declarado: Integrarse a un equipo directivo donde aportar conocimiento, estrategia y logros medibles.</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    // Data grounded strictly in Marcel Figueroa's CV
+    const gmLensData = {
+      crecimiento: {
+        tag: `Evidencia en Volumen y Participación`,
+        title: `Aceleración comprobada de ventas en categorías altamente competitivas`,
+        summary: `Historial consistente multiplicando el volumen de cajas mediante segmentación de canales, disponibilidad en punto de venta y ejecución disciplinada del plan comercial.`,
+        proofs: [
+          `Pernod Ricard (2007→2008): Crecimiento de 21,300 a 51,500 cajas (+141.8%) en marcas de enfoque, elevando la rentabilidad.`,
+          `Superliquors (2018→2019): Grant's Triple Wood duplicó ventas de 18,000 a 36,000 cajas (+100%) en un solo año.`,
+          `Cordovez S.A. (2005→2006): Incremento de 10,000 a 15,000 cajas (+50%) en la categoría whisky (Chivas Regal y Something Special).`
+        ]
+      },
+      reposicionamiento: {
+        tag: `Construcción y Premiumización de Marca`,
+        title: `Rescate de marcas ausentes y liderazgo de categoría nacional`,
+        summary: `Capacidad para redefinir el posicionamiento de portafolios maduros o ausentes y llevarlos al podio competitivo mediante narrativa, visibilidad y portafolio de lujo.`,
+        proofs: [
+          `Superliquors S.A.: Reposicionó Grant's tras 7 años de ausencia en Ecuador hasta alcanzar la posición #3 en Whisky Estándar Escocés en 1 año.`,
+          `Proalco: Consolidó a Ron San Miguel como la marca de ron #1 del Ecuador e impulsó su premiumización con el portafolio de lujo.`,
+          `Pernod Ricard: Lanzamientos exitosos de Havana Club y Ballantine's, más Premio Premier Awards en RP con Enbotellarte.`
+        ]
+      },
+      presupuesto: {
+        tag: `Rigor Financiero y Presupuestario`,
+        title: `Administración de presupuestos multimillonarios con visión de rentabilidad`,
+        summary: `Formación de Ingeniero Comercial (USFQ), posgrado en Harvard y práctica actual en la Bolsa de Nueva York (NYSE) aplicados a precios, márgenes y retorno de inversión comercial.`,
+        proofs: [
+          `Proalco: Gestión de presupuesto integral de $2,300,000 USD distribuidos entre BTL, ATL y Digital.`,
+          `Pernod Ricard: Administración de presupuesto de $2,000,000 USD con seguimiento continuo de volúmenes y gastos.`,
+          `Cordovez S.A. y NYSE: Consolidación de márgenes estables por canal y disciplina actual en análisis fundamental, técnico y gestión de riesgo.`
+        ]
+      },
+      equipos: {
+        tag: `Liderazgo de Fuerza Comercial y Trade`,
+        title: `Dirección de equipos de ventas, Trade Marketing y Embajadores de Marca`,
+        summary: `Experiencia liderando estructuras de hasta 10 colaboradores entre vendedores de campo, coordinadores de Trade en Quito/Guayaquil y Brand Ambassadors.`,
+        proofs: [
+          `Cetilicores: Selección, formación y dirección directa de 6 vendedores y 4 personas de Trade Marketing (10 reportes).`,
+          `Pernod Ricard y Superliquors: Dirección de equipos de Trade Marketing y Brand Ambassadors en Quito y Guayaquil.`,
+          `Alineación C-Level: Experiencia reportando directamente a Gerentes Generales (Xavier Peña, José Vergara, Felipe Cordovez) y Dirección Regional Andes.`
+        ]
+      }
+    };
+
+    const competenciesData = [
+      {
+        id: `trade`,
+        name: `Trade Marketing y Ejecución On/Off-Trade`,
+        sub: `Planogramas, visibilidad, disponibilidad y activaciones`,
+        level: `Experto · Diplomado Tec`,
+        years: 16.8,
+        roleContext: `Cordovez S.A., Pernod Ricard, Cetilicores, CNT E.P., Superliquors, Proalco`,
+        description: `Dominio integral del canal moderno, tradicional y centros de consumo. Diseño de estrategias de disponibilidad, exhibición, material colateral y capacitación técnica a cuentas clave.`,
+        bullets: [
+          `Diplomado Presencial en Gestión Estratégica del Trade Marketing (Tecnológico de Monterrey).`,
+          `Optimización de lineales mediante planogramas y planes promocionales en Cordovez S.A.`,
+          `Campañas de disponibilidad y visibilidad en Off-Trade para impulsar Grant's al Top #3 nacional.`,
+          `Creación de plataformas experienciales exportadas regionalmente (Enbotellarte, BMusic, Bexpedition, Chivas Home Parties).`
+        ]
+      },
+      {
+        id: `brand`,
+        name: `Dirección de Marca y Arquitectura de Portafolio`,
+        sub: `Posicionamiento, lanzamientos y premiumización`,
+        level: `Directivo · +15 años`,
+        years: 15.8,
+        roleContext: `Cordovez S.A., Pernod Ricard, Cetilicores, Superliquors, Proalco`,
+        description: `Gestión de portafolios líderes mundiales y locales en whisky, ron, vodka, ginebra, tequila y vinos, equilibrando marcas de enfoque y portafolio complementario.`,
+        bullets: [
+          `Mantenimiento de Ron San Miguel como marca #1 del Ecuador y desarrollo de su línea de lujo (Proalco).`,
+          `Reposicionamiento exitoso de Grant's tras 7 años fuera del mercado ecuatoriano (Superliquors).`,
+          `Lanzamiento comercial de Havana Club y Ballantine's con resultados significativos (Pernod Ricard).`,
+          `Premio Gran Oro en Gala del Vino 2013 con Caballo Loco de Viña Valdivieso (Cetilicores).`
+        ]
+      },
+      {
+        id: `pnl`,
+        name: `Gestión Presupuestaria, Precios y Rentabilidad`,
+        sub: `P&L de marca, mezcla ATL/BTL/Digital y márgenes`,
+        level: `Estratégico · $2.3M USD`,
+        years: 15.8,
+        roleContext: `Proalco ($2.3M), Pernod Ricard ($2.0M), Superliquors ($1.0M), Cordovez, CNT`,
+        description: `Estructuración de precios, volúmenes y distribución de inversión entre medios tradicionales, activaciones BTL y pauta digital bajo seguimiento continuo.`,
+        bullets: [
+          `Administración directa de presupuestos de hasta $2,300,000 USD (Proalco) y $2,000,000 USD (Pernod Ricard).`,
+          `Consolidación de estrategia de precios y márgenes estables para canal y consumidor (Cordovez S.A.).`,
+          `Control presupuestario bajo normativa pública y gestión de proveedores (CNT E.P.).`,
+          `Formación digital especializada en Columbia University (Planning & Analytics).`
+        ]
+      },
+      {
+        id: `leadership`,
+        name: `Liderazgo Comercial y Reporte a Gerencia General`,
+        sub: `Selección, formación y dirección de equipos multidisciplinarios`,
+        level: `Directivo · Hasta 10 rep.`,
+        years: 14.3,
+        roleContext: `Cordovez, Pernod Ricard, Cetilicores, Superliquors, Proalco`,
+        description: `Conducción de equipos de ventas, Trade Marketing y Embajadores de Marca en múltiples ciudades, actuando como contraparte estratégica de la Gerencia General.`,
+        bullets: [
+          `Liderazgo de hasta 10 personas (6 vendedores + 4 Trade Marketing) en Cetilicores.`,
+          `Supervisión de equipos dedicados en Quito y Guayaquil para Pernod Ricard y Superliquors.`,
+          `Reporte directo a Gerentes Generales en 6 organizaciones distintas y a Dirección Regional Andes.`,
+          `Posgrado presencial en Administración y Gerencia en Harvard University.`
+        ]
+      },
+      {
+        id: `finance`,
+        name: `Análisis Financiero, B2B y Gestión de Riesgos`,
+        sub: `Mercados bursátiles NYSE, prospección corporativa e inteligencia`,
+        level: `Analítico · NYSE & B2B`,
+        years: 4.3,
+        roleContext: `Inversionista NYSE (2023–Act.), Logistecsa KAM, Digital Voice Pymes`,
+        description: `Capacidad analítica cuantitativa para interpretar tendencias macroeconómicas, evaluar oportunidades comerciales B2B y administrar portafolios de inversión con control de riesgo.`,
+        bullets: [
+          `Análisis fundamental y técnico, selección y negociación de acciones y opciones en NYSE (2023–Actualidad).`,
+          `Gestión de cuentas clave corporativas en soluciones de cadena de suministro (Logistecsa).`,
+          `Desarrollo comercial B2B y análisis competitivo de precios para Pymes (Digital Voice / Claro).`,
+          `Base académica cuantitativa: Ingeniero Comercial (USFQ) y Bachiller Fisicomatemático.`
+        ]
+      }
+    ];
+
+    const timelineData = [
+      {
+        id: `nyse`,
+        category: `finanzas`,
+        period: `2023 – Actualidad`,
+        role: `Inversionista Independiente en Mercados Financieros`,
+        company: `Bolsa de Valores de Nueva York (NYSE)`,
+        sector: `Mercados Financieros Internacionales (EE. UU.)`,
+        reportsTo: `Gestión independiente de portafolio`,
+        team: `Operación propia`,
+        kpis: [`Acciones y Opciones NYSE`, `Análisis Fundamental y Técnico`, `Gestión de Riesgos`],
+        brands: `Renta variable y derivados financieros en EE. UU.`,
+        achievements: [
+          `Desarrollo y ejecución de estrategias de inversión basadas en análisis fundamental, técnico y detección de tendencias.`,
+          `Seguimiento disciplinado de portafolios y gestión de riesgos orientada a optimizar oportunidades de rentabilidad.`
+        ],
+        responsibilities: [
+          `Análisis, selección y negociación de acciones y opciones financieras en mercados de Estados Unidos.`,
+          `Evaluación continua de comportamiento de mercado y toma de decisiones fundamentadas.`
+        ]
+      },
+      {
+        id: `proalco`,
+        category: `licores`,
+        period: `10/2022 – 07/2023`,
+        role: `Jefe de Unidad de Negocios Licores`,
+        company: `Proalco`,
+        sector: `Importación y Distribución de Bebidas Alcohólicas`,
+        reportsTo: `Xavier Peña — Gerente General`,
+        team: `4 personas a cargo`,
+        kpis: [`Presupuesto $2,300,000 USD`, `Ron San Miguel #1 Ecuador`, `4 reportes directos`],
+        brands: `Ron San Miguel, Bacardí, Dewar's, Gin Bombay, Tequila Patrón, Martini, vinos y otros whiskys`,
+        achievements: [
+          `Mantuvo el liderazgo en la categoría Ron con Ron San Miguel como la marca de ron #1 del Ecuador.`,
+          `Ejecutó la premiumización y reposicionamiento de la marca San Miguel mediante su portafolio de lujo.`,
+          `Desarrolló el portafolio de Whisky impulsando la marca Dewar's.`
+        ],
+        responsibilities: [
+          `Desarrollar e implementar estrategias de Marketing para las marcas de enfoque y establecer presupuestos de precios, volumen y mezcla BTL, ATL y Digital ($2.3M USD).`,
+          `Dirigir análisis cualitativos y cuantitativos para adaptar la estrategia al entorno del país e identificar nuevas categorías y productos.`
+        ]
+      },
+      {
+        id: `superliquors`,
+        category: `licores`,
+        period: `04/2019 – 09/2022`,
+        role: `Gerente de Marca`,
+        company: `Superliquors S.A.`,
+        sector: `Importación y Distribución de Bebidas Alcohólicas`,
+        reportsTo: `José Vergara — Gerente General`,
+        team: `4 personas de Trade Marketing`,
+        kpis: [`18,000 → 36,000 cajas (+100%)`, `Posición #3 Whisky Estándar Escocés`, `Presupuesto $1,000,000 USD`],
+        brands: `Grant's, Glenfiddich, Hendrick's`,
+        achievements: [
+          `Duplicó las ventas de Grant's Triple Wood de 18,000 cajas en 2018 a 36,000 cajas en 2019.`,
+          `Reposicionó la marca Grant's tras 7 años de ausencia en Ecuador, alcanzando el puesto #3 en Whisky Estándar Escocés en solo 1 año.`,
+          `Ejecutó campañas de alto impacto en disponibilidad y visibilidad, principalmente en el canal Off-Trade.`
+        ],
+        responsibilities: [
+          `Establecer presupuestos del portafolio (precios, volumen, distribución BTL, ATL y Digital) por $1,000,000 USD.`,
+          `Liderar 4 personas de Trade Marketing, dirigir análisis de mercado e identificar nuevas oportunidades de categorías.`
+        ]
+      },
+      {
+        id: `cnt`,
+        category: `b2b`,
+        period: `04/2018 – 03/2019`,
+        role: `Coordinador de Trade Marketing`,
+        company: `Corporación Nacional de Telecomunicaciones CNT E.P.`,
+        sector: `Telecomunicaciones`,
+        reportsTo: `Gabriela Anda — Jefe de Trade Marketing`,
+        team: `Gestión transversal de proveedores y canales`,
+        kpis: [`Canales de comercialización nacional`, `Control normativo de presupuesto`, `Trade & Eventos`],
+        brands: `Productos, ofertas y promociones de telecomunicaciones CNT`,
+        achievements: [
+          `Alineó las actividades comunicacionales de Trade Marketing y eventos al Plan General de Negocios y objetivos comerciales.`,
+          `Aseguró la producción, control de calidad y distribución oportuna de material publicitario y colateral en los canales.`
+        ],
+        responsibilities: [
+          `Ejecutar la planificación de comunicación de mercadeo y publicidad de ofertas y promociones en Trade Marketing y eventos.`,
+          `Administrar productivamente el presupuesto asignado observando normativas vigentes y controles con proveedores.`
+        ]
+      },
+      {
+        id: `digitalvoice`,
+        category: `b2b`,
+        period: `07/2017 – 03/2018`,
+        role: `Asesor Cuentas Pymes`,
+        company: `Digital Voice (Distribuidor Autorizado Claro)`,
+        sector: `Telecomunicaciones Corporativas B2B`,
+        reportsTo: `Daniela Maldonado — Gerente General`,
+        team: `Gestión directa de cartera B2B`,
+        kpis: [`Prospección Pymes`, `Benchmarking de precios`, `Cumplimiento de metas`],
+        brands: `Soluciones corporativas Claro para Pymes`,
+        achievements: [
+          `Cumplió con las metas establecidas en presupuesto mediante búsqueda constante de nuevos clientes y servicio postventa.`,
+          `Realizó investigación continua de mercado y precios de la competencia para asesorar objetivamente a cada cliente.`
+        ],
+        responsibilities: [
+          `Asesoría comercial consultiva, mantenimiento continuo de cartera y seguimiento integral de cuentas Pymes.`
+        ]
+      },
+      {
+        id: `logistecsa`,
+        category: `b2b`,
+        period: `10/2016 – 04/2017`,
+        role: `Key Account Manager`,
+        company: `Logistecsa`,
+        sector: `Supply Chain Solutions Provider`,
+        reportsTo: `Ramiro de La Calle — Gerente General`,
+        team: `Gestión asociada con administración`,
+        kpis: [`Desarrollo de Cuentas Clave`, `Nuevas fuentes de ingreso`, `Venta consultiva B2B`],
+        brands: `Soluciones integrales de cadena de suministro`,
+        achievements: [
+          `Ejecutó prospección de nuevos clientes corporativos y apertura de nuevas fuentes de ingreso.`,
+          `Mantuvo seguimiento directo con Gerencia General sobre cumplimientos, negociaciones y procesos de venta asociada.`
+        ],
+        responsibilities: [
+          `Análisis e investigación de mercados objetivo, gestión operativa/administrativa del rol y cumplimiento de metas comerciales.`
+        ]
+      },
+      {
+        id: `cetilicores`,
+        category: `licores`,
+        period: `04/2013 – 10/2014`,
+        role: `Gerente de Marketing`,
+        company: `Cetilicores (ABP Corp.)`,
+        sector: `Importación y Distribución de Bebidas Alcohólicas`,
+        reportsTo: `Luis Miguel Borja — Gerente Cetilicores`,
+        team: `10 personas (6 vendedores + 4 Trade Marketing)`,
+        kpis: [`Gran Oro Gala del Vino 2013`, `10 reportes directos`, `Catálogo competitivo`],
+        brands: `Vino Caballo Loco (Viña Valdivieso) y portafolio multicategoría`,
+        achievements: [
+          `Obtuvo el premio Gran Oro en la Gala del Vino 2013 con el vino Caballo Loco de Viña Valdivieso, entre otros reconocimientos.`,
+          `Estructuró un portafolio competitivo en todas las categorías y desarrolló el catálogo comercial de productos.`,
+          `Integró nuevas tecnologías al trabajo comercial y lideró la selección y formación del equipo.`
+        ],
+        responsibilities: [
+          `Desarrollar e implementar el plan estratégico general y los planes de Ventas y Marketing para categorías de enfoque.`,
+          `Supervisión directa sobre clientes clave y maximización de rentabilidad del portafolio. (Salida por decisión corporativa de no continuar el proyecto.)`
+        ]
+      },
+      {
+        id: `pernod`,
+        category: `licores`,
+        period: `01/2008 – 03/2013`,
+        role: `Group Brand Manager`,
+        company: `Pernod Ricard`,
+        sector: `Distribución Global de Bebidas Alcohólicas`,
+        reportsTo: `Matías Jullian — Gerente de Marketing y Ventas Andes`,
+        team: `4 reportes (Trade Marketing y Brand Ambassadors Quito/Guayaquil)`,
+        kpis: [`21,300 → 51,500 cajas (+141.8%)`, `Presupuesto $2,000,000 USD`, `Premio Premier Awards RP`],
+        brands: `Chivas Regal, Absolut, Ballantine's, Something Special, Havana Club`,
+        achievements: [
+          `Incrementó las ventas de marcas de enfoque de 21,300 cajas en 2007 a 51,500 cajas en 2008 (+141.8%), aumentando la rentabilidad.`,
+          `Lanzó exitosamente Havana Club y Ballantine's con resultados significativos de volumen.`,
+          `Ganó el Premio Premier Awards en Relaciones Públicas con Enbotellarte y proyectó Best Practices de Ecuador a la región (BMusic, Bexpedition, Chivas Home Parties, Barstyings).`
+        ],
+        responsibilities: [
+          `Definir estrategias de Ventas y Marketing, presupuestos ($2.0M USD BTL/ATL), precios y seguimiento continuo de volúmenes.`,
+          `Impulsar el portafolio no focalizado, dirigir estudios cualitativos/cuantitativos y generar sinergias regionales.`
+        ]
+      },
+      {
+        id: `cordovez`,
+        category: `licores`,
+        period: `06/2003 – 12/2007`,
+        role: `Category Manager`,
+        company: `Cordovez S.A.`,
+        sector: `Importación y Distribución de Bebidas Alcohólicas`,
+        reportsTo: `Felipe Cordovez Avilés — Gerente General`,
+        team: `1 reporte (Trade Guayaquil)`,
+        kpis: [`10,000 → 15,000 cajas (+50%)`, `Márgenes estables en canal`, `Categoría Whisky`],
+        brands: `Chivas Regal, Something Special`,
+        achievements: [
+          `Aumentó las ventas de la categoría whisky de 10,000 cajas en 2005 a 15,000 cajas en 2006 (+50%), elevando la rentabilidad.`,
+          `Consolidó una estrategia de precios y márgenes estables para el canal y el consumidor final.`,
+          `Afianzó relaciones estrechas con el Trade mediante capacitaciones sobre whisky en cuentas clave On y Off-Trade.`
+        ],
+        responsibilities: [
+          `Definir e implementar el Plan de Marketing y Ventas de whisky, segmentación de comprador y optimización de lineales con planogramas.`,
+          `Gestionar el presupuesto de marca, compras directas con proveedores de marketing y coordinación interdepartamental. (Promovido a nueva estructura de Pernod Ricard.)`
+        ]
+      }
+    ];
+
+    let selectedCompetencyId = `trade`;
+    let currentImpactMode = `volume`;
+    let currentFilter = `all`;
+    let competencyChartInstance = null;
+    let impactChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function selectGmLens(key, btnEl) {
+      const buttons = document.querySelectorAll('.lens-btn');
+      buttons.forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+      renderGmLens(key);
+    }
+
+    function renderGmLens(key) {
+      const container = document.getElementById('gm-lens-output');
+      const item = gmLensData[key];
+      if (!container || !item) return;
+
+      const listHtml = item.proofs.map(function (p) {
+        return `<li>${p}</li>`;
+      }).join('');
+
+      container.innerHTML = `
+        <span class="lens-metric-tag">${item.tag}</span>
+        <h4>${item.title}</h4>
+        <p>${item.summary}</p>
+        <ul class="lens-proof-list">${listHtml}</ul>
+      `;
+    }
+
+    function renderCompetencyTable() {
+      const tbody = document.getElementById('competency-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = competenciesData.map(function (c) {
+        const selectedClass = c.id === selectedCompetencyId ? `selected-row` : ``;
+        return `
+          <tr class="${selectedClass}" tabindex="0" role="button" aria-pressed="${c.id === selectedCompetencyId}" onclick="selectCompetency('${c.id}')" onkeydown="handleCompetencyKey(event, '${c.id}')">
+            <td>
+              <span class="comp-name">${c.name}</span>
+              <span class="comp-sub">${c.sub}</span>
+            </td>
+            <td><span class="level-tag">${c.level}</span></td>
+            <td class="num"><strong>${c.years.toFixed(1)} años</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function handleCompetencyKey(e, id) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectCompetency(id);
+      }
+    }
+
+    function selectCompetency(id) {
+      selectedCompetencyId = id;
+      renderCompetencyTable();
+      renderCompetencyDetail(id);
+      updateCompetencyChartHighlight();
+    }
+
+    function renderCompetencyDetail(id) {
+      const el = document.getElementById('competency-detail');
+      const item = competenciesData.find(function (c) { return c.id === id; });
+      if (!el || !item) return;
+
+      const bulletsHtml = item.bullets.map(function (b) {
+        return `<li>${b}</li>`;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="comp-detail-meta">${item.level} · ${item.years.toFixed(1)} años documentados</div>
+        <h3>${item.name}</h3>
+        <p style="margin: 0 0 var(--space-sm) 0;">${item.description}</p>
+        <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);"><strong>Organizaciones clave:</strong> ${item.roleContext}</p>
+        <ul class="comp-detail-bullets">${bulletsHtml}</ul>
+      `;
+    }
+
+    function initCompetencyChart() {
+      const canvas = document.getElementById('competencyChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const dataPrimary = getCssToken('--data-1');
+      const dataBrass = getCssToken('--data-2');
+      const dataMuted = getCssToken('--data-context');
+      const inkColor = getCssToken('--on-surface');
+      const gridColor = getCssToken('--outline-variant');
+
+      const labels = competenciesData.map(function (c) {
+        return c.name.split(' y ')[0];
+      });
+      const values = competenciesData.map(function (c) { return c.years; });
+      const bgColors = competenciesData.map(function (c) {
+        return c.id === selectedCompetencyId ? dataPrimary : dataBrass;
+      });
+
+      competencyChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Años documentados',
+            data: values,
+            backgroundColor: bgColors,
+            borderRadius: 2,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ` ${ctx.parsed.x.toFixed(1)} años de experiencia aplicada`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 20,
+              grid: { color: gridColor },
+              ticks: {
+                color: inkColor,
+                callback: function (v) { return `${v} a`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: inkColor }
+            }
+          }
+        }
+      });
+    }
+
+    function updateCompetencyChartHighlight() {
+      if (!competencyChartInstance) return;
+      const dataPrimary = getCssToken('--data-1');
+      const dataBrass = getCssToken('--data-2');
+      competencyChartInstance.data.datasets[0].backgroundColor = competenciesData.map(function (c) {
+        return c.id === selectedCompetencyId ? dataPrimary : dataBrass;
+      });
+      competencyChartInstance.update();
+    }
+
+    function setImpactChartMode(mode) {
+      currentImpactMode = mode;
+      const btnVol = document.getElementById('btn-metric-volume');
+      const btnBud = document.getElementById('btn-metric-budget');
+      if (btnVol) btnVol.classList.toggle('active', mode === 'volume');
+      if (btnBud) btnBud.classList.toggle('active', mode === 'budget');
+      renderImpactChart();
+    }
+
+    function renderImpactChart() {
+      const canvas = document.getElementById('impactChart');
+      const titleEl = document.getElementById('impact-chart-title');
+      const subEl = document.getElementById('impact-chart-subtitle');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      if (impactChartInstance) {
+        impactChartInstance.destroy();
+      }
+
+      const cNavy = getCssToken('--data-1');
+      const cBrass = getCssToken('--data-2');
+      const cGreen = getCssToken('--data-3');
+      const cContext = getCssToken('--data-context');
+      const inkColor = getCssToken('--on-surface');
+      const gridColor = getCssToken('--outline-variant');
+
+      if (currentImpactMode === 'volume') {
+        if (titleEl) titleEl.textContent = `Impacto Cuantitativo: Crecimiento de Volumen en Cajas (Antes vs. Después)`;
+        if (subEl) subEl.textContent = `Comparativa de saltos anuales documentados en Cordovez (+50%), Pernod Ricard (+141.8%) y Superliquors (+100%).`;
+
+        impactChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: [
+              `Cordovez S.A. (Whisky · 2005→2006)`,
+              `Pernod Ricard (Enfoque · 2007→2008)`,
+              `Superliquors (Grant's · 2018→2019)`
+            ],
+            datasets: [
+              {
+                label: `Año Base (Cajas)`,
+                data: [10000, 21300, 18000],
+                backgroundColor: cContext,
+                borderRadius: 2
+              },
+              {
+                label: `Año Logro (Cajas)`,
+                data: [15000, 51500, 36000],
+                backgroundColor: [cBrass, cNavy, cGreen],
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                align: 'start',
+                labels: { color: inkColor, boxWidth: 14 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    return ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('es-MX')} cajas`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: gridColor },
+                ticks: {
+                  color: inkColor,
+                  callback: function (v) { return v.toLocaleString('es-MX'); }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: inkColor }
+              }
+            }
+          }
+        });
+      } else {
+        if (titleEl) titleEl.textContent = `Presupuesto Anual de Marketing y Trade Gestionado (USD)`;
+        if (subEl) subEl.textContent = `Montos anuales declarados en portafolios de consumo masivo y licores premium (ATL, BTL y Digital).`;
+
+        impactChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: [
+              `Pernod Ricard (2008–2013)`,
+              `Superliquors S.A. (2019–2022)`,
+              `Proalco (2022–2023)`
+            ],
+            datasets: [{
+              label: `Presupuesto Anual (USD)`,
+              data: [2000000, 1000000, 2300000],
+              backgroundColor: [cBrass, cGreen, cNavy],
+              borderRadius: 2,
+              barThickness: 48
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    return ` Presupuesto gestionado: $${ctx.parsed.y.toLocaleString('es-MX')} USD`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 2600000,
+                grid: { color: gridColor },
+                ticks: {
+                  color: inkColor,
+                  callback: function (v) { return `$${(v / 1000000).toFixed(1)}M`; }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: inkColor }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function filterTimeline(category, btnEl) {
+      currentFilter = category;
+      const buttons = document.querySelectorAll('.timeline-controls .filter-btn');
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+      renderTimeline();
+    }
+
+    function toggleRoleDetails(id, btnEl) {
+      const el = document.getElementById(`resp-${id}`);
+      if (!el) return;
+      const isHidden = el.hasAttribute('hidden');
+      if (isHidden) {
+        el.removeAttribute('hidden');
+        if (btnEl) {
+          btnEl.textContent = `Ocultar responsabilidades`;
+          btnEl.setAttribute('aria-expanded', 'true');
+        }
+      } else {
+        el.setAttribute('hidden', '');
+        if (btnEl) {
+          btnEl.textContent = `Ver responsabilidades operativas`;
+          btnEl.setAttribute('aria-expanded', 'false');
+        }
+      }
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-list');
+      const countEl = document.getElementById('timeline-count');
+      if (!container) return;
+
+      const filtered = currentFilter === 'all'
+        ? timelineData
+        : timelineData.filter(function (item) { return item.category === currentFilter; });
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filtered.length} de ${timelineData.length} posiciones`;
+      }
+
+      container.innerHTML = filtered.map(function (item) {
+        const kpisHtml = item.kpis.map(function (k, idx) {
+          const cls = idx === 0 ? `role-kpi-chip positive` : `role-kpi-chip`;
+          return `<span class="${cls}">${k}</span>`;
+        }).join('');
+
+        const achHtml = item.achievements.map(function (a) {
+          return `<li>${a}</li>`;
+        }).join('');
+
+        const respHtml = item.responsibilities.map(function (r) {
+          return `<li>${r}</li>`;
+        }).join('');
+
+        return `
+          <article class="role-card">
+            <div class="role-top">
+              <div>
+                <div class="role-period">${item.period}</div>
+                <h3 class="role-title">${item.role}</h3>
+                <div class="role-company">${item.company}</div>
+                <div class="role-sector">${item.sector}</div>
+              </div>
+              <div class="role-reporting">
+                <span><strong>Reporta a:</strong> ${item.reportsTo}</span>
+                <span><strong>Equipo:</strong> ${item.team}</span>
+              </div>
+            </div>
+
+            <div class="role-metrics-strip">
+              ${kpisHtml}
+            </div>
+
+            <div class="role-achievements">
+              <h4>Logros Cuantitativos y Estratégicos Clave</h4>
+              <ul>${achHtml}</ul>
+            </div>
+
+            <div id="resp-${item.id}" class="role-resp" hidden>
+              <h4>Responsabilidades Directivas</h4>
+              <ul>${respHtml}</ul>
+            </div>
+
+            <div class="role-footer">
+              <div class="brands-line"><strong>Portafolio / Alcance:</strong> ${item.brands}</div>
+              <button type="button" class="expand-btn" aria-expanded="false" aria-controls="resp-${item.id}" onclick="toggleRoleDetails('${item.id}', this)">
+                Ver responsabilidades operativas
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyExecutiveContact() {
+      const feedback = document.getElementById('copy-feedback');
+      const summaryText = `Marcel Fabricio Figueroa Maldonado | Dirección Comercial, Marketing y Trade Marketing | Quito, Ecuador | Tel: 0997587166 | Email: marcelfigueroa@hotmail.com`;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(summaryText).then(function () {
+          if (feedback) feedback.textContent = `Datos de contacto copiados al portapapeles.`;
+        }).catch(function () {
+          if (feedback) feedback.textContent = `Contacto directo: 0997587166 · marcelfigueroa@hotmail.com`;
+        });
+      } else {
+        if (feedback) feedback.textContent = `Contacto directo: 0997587166 · marcelfigueroa@hotmail.com`;
+      }
+    }
+
+    function printDossier() {
+      window.print();
+    }
+
+    function setupRevealObserver() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!targets.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      targets.forEach(function (el) { observer.observe(el); });
+    }
+
+    function setupNavHighlight() {
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          links.forEach(function (l) { l.classList.remove('active'); });
+          link.classList.add('active');
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderGmLens('crecimiento');
+      renderCompetencyTable();
+      renderCompetencyDetail(selectedCompetencyId);
+      initCompetencyChart();
+      renderImpactChart();
+      renderTimeline();
+      setupRevealObserver();
+      setupNavHighlight();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
